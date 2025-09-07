@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdul Rehman Khuwaja - CV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,128L48,117.3C96,107,192,85,288,112C384,139,480,213,576,218.7C672,224,768,160,864,138.7C960,117,1056,139,1152,149.3C1248,160,1344,160,1392,160L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: slideInFromTop 1s ease-out;
+        }
+        
+        @keyframes slideInFromTop {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .title {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            animation: slideInFromTop 1.2s ease-out;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            animation: slideInFromBottom 1s ease-out;
+        }
+        
+        @keyframes slideInFromBottom {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+            color: #ffd700;
+        }
+        
+        section {
+            padding: 30px 40px;
+            border-bottom: 1px solid #eee;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        section:last-child {
+            border-bottom: none;
+        }
+        
+        h2 {
+            color: #764ba2;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.5s ease;
+        }
+        
+        h2:hover::after {
+            width: 150px;
+        }
+        
+        .education-item, .project-item {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 3px solid #764ba2;
+            transition: all 0.3s ease;
+        }
+        
+        .education-item:hover, .project-item:hover {
+            border-left: 3px solid #667eea;
+            padding-left: 25px;
+        }
+        
+        .institute {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .degree {
+            font-style: italic;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .skill-category {
+            flex: 1;
+            min-width: 250px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-category h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .skill-list {
+            list-style-type: none;
+        }
+        
+        .skill-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: padding-left 0.3s ease;
+        }
+        
+        .skill-list li:hover {
+            padding-left: 10px;
+            color: #667eea;
+        }
+        
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .project-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .project-link {
+            color: #667eea;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s ease;
+        }
+        
+        .project-link:hover {
+            color: #764ba2;
+        }
+        
+        .certification {
+            padding: 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            border-radius: 10px;
+            margin-top: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .certification:hover {
+            transform: translateX(10px);
+        }
+        
+        .cert-name {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .cert-org {
+            color: #667eea;
+            font-style: italic;
+        }
+        
+        .print-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .print-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            header {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 20px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .skills-container {
+                flex-direction: column;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Abdul Rehman Khuwaja</h1>
+                <p class="title">Aspiring Data Engineer & Computer Science Student</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>a3277107017@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>0327-7017107</span>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="https://github.com/AbdulRehmankhuwaja80" target="_blank" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/abdul-rehman-khuwaja-a-r-k-8893ab330" target="_blank" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+        </header>
+        
+        <section id="objective">
+            <h2><i class="fas fa-bullseye"></i> Career Objective</h2>
+            <p>Aspiring data engineer currently pursuing a BS in Computer Science, with hands-on experience in Python, SQL, and AWS-based real-time data pipelines. Eager to join a dynamic team as a Junior Data Engineer Intern to apply my technical skills and grow through real-world experience.</p>
+        </section>
+        
+        <section id="education">
+            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+            <div class="education-item">
+                <div class="institute">Shaheed Zulfikar Ali Bhutto Institute of Science and Technology (SZABIST)</div>
+                <div class="degree">Bachelor of Science in Computer Science (BSCS) — Pursuing</div>
+            </div>
+        </section>
+        
+        <section id="skills">
+            <h2><i class="fas fa-tools"></i> Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>Programming</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-code"></i> Python</li>
+                        <li><i class="fas fa-database"></i> SQL</li>
+                        <li><i class="fas fa-terminal"></i> Bash</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Data Engineering</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-stream"></i> Apache Kafka</li>
+                        <li><i class="fab fa-aws"></i> AWS Lambda</li>
+                        <li><i class="fab fa-aws"></i> MSK</li>
+                        <li><i class="fab fa-aws"></i> EventBridge</li>
+                        <li><i class="fab fa-aws"></i> S3</li>
+                        <li><i class="fab fa-aws"></i> SQS</li>
+                        <li><i class="fas fa-snowflake"></i> Snowflake</li>
+                        <li><i class="fas fa-server"></i> SQL Server</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Libraries & Tools</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-chart-line"></i> Pandas</li>
+                        <li><i class="fas fa-calculator"></i> NumPy</li>
+                        <li><i class="fas fa-coins"></i> yfinance</li>
+                        <li><i class="fas fa-code"></i> BeautifulSoup</li>
+                        <li><i class="fas fa-code"></i> requests</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="projects">
+            <h2><i class="fas fa-project-diagram"></i> Projects</h2>
+            
+            <div class="project-item">
+                <div class="project-title">
+                    <i class="fas fa-star"></i>
+                    <h3>Real-time Stock & Crypto Data Pipeline</h3>
+                </div>
+                <p>Personal project <a href="https://github.com/AbdulRehmankhuwaja80" class="project-link" target="_blank"><i class="fab fa-github"></i> GitHub</a></p>
+                <ul>
+                    <li>Collected minute-level stock data using yfinance and scraped crypto data from CoinMarketCap</li>
+                    <li>Built an ETL pipeline using <b>AWS Lambda</b>, <b>EventBridge</b>, <b>SQS FIFO</b>, and <b>S3</b></li>
+                    <li>Streamed data via <b>Apache Kafka (MSK)</b> and stored it in <b>Snowflake</b>, <b>SQL Server</b>, and <b>S3 (processed)</b></li>
+                </ul>
+            </div>
+            
+            <div class="project-item">
+                <div class="project-title">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Currency Exchange Rate API Integration</h3>
+                </div>
+                <ul>
+                    <li>Pulled FX data from <b>Open Exchange Rates API</b></li>
+                    <li>Transformed and structured data using <b>Python</b> and <b>SQL</b></li>
+                </ul>
+            </div>
+        </section>
+        
+        <section id="certifications">
+            <h2><i class="fas fa-certificate"></i> Certifications</h2>
+            <div class="certification">
+                <div class="cert-name">Cloud Data Engineering Certification</div>
+                <div class="cert-org">Zatoon Ashraf IT Park by Saylani</div>
+            </div>
+        </section>
+    </div>
+    
+    <button class="print-btn" onclick="window.print()">
+        <i class="fas fa-print"></i> Print CV
+    </button>
+
+    <script>
+        // Add subtle animations to sections when they come into view
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeIn 1s ease-out forwards';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
